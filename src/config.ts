@@ -93,7 +93,7 @@ export const siteConfig = {
       status: "Built",
       period: "2024 to 2025",
       description:
-        "Built in 2025. A working pinball machine I designed in AutoCAD and built end to end: parts cut on a laser cutter, components 3D printed, electronics hand-wired and soldered.",
+        "Built from August 2024 to February 2025. A working pinball machine I designed in AutoCAD and built end to end: parts cut on a laser cutter, components 3D printed, electronics hand-wired and soldered.",
       skills: ["AutoCAD", "Hardware", "Soldering"],
     },
     {
