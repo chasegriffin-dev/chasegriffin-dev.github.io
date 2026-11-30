@@ -4,7 +4,7 @@ import { siteConfig } from "../config";
 
 <div
   id="hero"
-  class="relative isolate overflow-hidden bg-white py-24 md:h-screen"
+  class="relative isolate overflow-hidden bg-white py-24 min-h-screen"
   style={`--accent-color: ${siteConfig.accentColor}`}
 >
   <!-- Gradient overlay -->
@@ -129,8 +129,15 @@ import { siteConfig } from "../config";
       height="100%"
       stroke-width={0}></rect>
   </svg>
-  <div class="h-full mx-auto p-8 sm:p-12 md:p-24 flex items-center">
+  <div class="md:h-full mx-auto p-8 sm:p-12 md:p-24 flex items-center">
     <div>
+      <img
+        src="/avatar.svg"
+        alt="Illustrated avatar of Chase at a laptop"
+        width="112"
+        height="112"
+        class="mb-4 w-24 h-24 md:w-28 md:h-28 rounded-full shadow-lg ring-4 ring-white animate-fade-in"
+      />
       <h2
         class="text-pretty text-xl sm:text-2xl md:text-5xl font-bold tracking-tight text-gray-700 animate-fade-in"
       >
@@ -148,10 +155,44 @@ import { siteConfig } from "../config";
       >
         {siteConfig.title}
       </p>
+      <div class="mt-8 flex flex-wrap gap-3 sm:gap-4 animate-fade-in animation-delay-600">
+        <a
+          href="#projects"
+          class="px-5 py-2.5 rounded-full text-white font-semibold text-sm sm:text-base shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
+          style={`background-color: ${siteConfig.accentColor}`}
+        >
+          See my projects
+        </a>
+        <a
+          href="/resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          download="Chase_Griffin_Resume.pdf"
+          class="px-5 py-2.5 rounded-full border border-gray-300 bg-white/80 text-gray-800 font-semibold text-sm sm:text-base hover:border-gray-500 transition-colors duration-300"
+        >
+          Download resume
+        </a>
+        {
+          siteConfig.social?.email && (
+            <a
+              href={`mailto:${siteConfig.social.email}`}
+              class="px-5 py-2.5 rounded-full border border-gray-300 bg-white/80 text-gray-800 font-semibold text-sm sm:text-base hover:border-gray-500 transition-colors duration-300"
+            >
+              Get in touch
+            </a>
+          )
+        }
+      </div>
+      <ul class="mt-6 flex flex-wrap gap-2 text-xs sm:text-sm text-gray-700">
+        <li class="px-3 py-1 rounded-full bg-white/80 border border-gray-200">Illinois Tech · AI major, Finance minor</li>
+        <li class="px-3 py-1 rounded-full bg-white/80 border border-gray-200">2 live apps: StudyHub and Money Mentor</li>
+        <li class="px-3 py-1 rounded-full bg-white/80 border border-gray-200">80% accuracy on a facial recognition model</li>
+        <li class="px-3 py-1 rounded-full bg-white/80 border border-gray-200">CRM benchmark led to a firm-wide decision</li>
+      </ul>
     </div>
   </div>
   <div
-    class="absolute bottom-0 left-0 right-0 p-8 sm:p-12 md:p-24 flex gap-x-4 sm:gap-x-6 md:gap-x-8 text-gray-700 animate-fade-in animation-delay-600"
+    class="relative mt-10 px-8 pb-8 pt-4 sm:px-12 sm:pb-12 md:px-24 flex gap-x-4 sm:gap-x-6 md:gap-x-8 text-gray-700 animate-fade-in animation-delay-600"
   >
     {
       siteConfig.social?.email && (

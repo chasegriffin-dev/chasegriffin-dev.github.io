@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Chart: simulated accelerometer readings with peaks marked as steps">
+  <rect width="720" height="320" fill="#f8fafc"/>
+  <line x1="60" y1="260" x2="680" y2="260" stroke="#9ca3af" stroke-width="2"/>
+  <line x1="60" y1="40" x2="60" y2="260" stroke="#9ca3af" stroke-width="2"/>
+  <polyline fill="none" stroke="#1d4ed8" stroke-width="3" points="60,150 90,120 120,160 150,100 180,165 210,95 240,155 270,110 300,160 330,100 360,170 390,95 420,160 450,115 480,165 510,100 540,150 570,120 600,160 630,120 660,150 680,140"/>
+  <g fill="#dc2626">
+    <circle cx="150" cy="100" r="6"/><circle cx="210" cy="95" r="6"/><circle cx="270" cy="110" r="6"/><circle cx="330" cy="100" r="6"/><circle cx="390" cy="95" r="6"/><circle cx="450" cy="115" r="6"/><circle cx="510" cy="100" r="6"/>
+  </g>
+  <text x="60" y="290" font-size="14" fill="#111827">Simulated accelerometer readings over time</text>
+  <text x="400" y="30" font-size="14" fill="#dc2626">Red dots: detected steps</text>
+</svg>

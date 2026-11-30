@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Diagram: labeled images are split into a training set and a separate validation set, and accuracy is measured on the validation set">
+  <defs>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+  </defs>
+  <rect width="720" height="320" fill="#f8fafc"/>
+  <g fill="#ffffff" stroke="#1d4ed8" stroke-width="2">
+    <rect x="20" y="130" width="150" height="60" rx="10"/>
+    <rect x="235" y="60" width="160" height="60" rx="10"/>
+    <rect x="235" y="200" width="160" height="60" rx="10"/>
+    <rect x="460" y="60" width="200" height="60" rx="10"/>
+    <rect x="460" y="200" width="200" height="60" rx="10"/>
+  </g>
+  <g fill="#111827" font-size="15" text-anchor="middle">
+    <text x="95" y="157">Labeled images</text>
+    <text x="95" y="177" font-size="12" fill="#6b7280">name and characteristics</text>
+    <text x="315" y="87">Training set</text>
+    <text x="315" y="227">Validation set</text>
+    <text x="315" y="245" font-size="12" fill="#6b7280">kept separate from training</text>
+    <text x="560" y="87">Model learns</text>
+    <text x="560" y="227">Accuracy measured</text>
+    <text x="560" y="245" font-size="12" fill="#6b7280">reached 85%</text>
+  </g>
+  <g stroke="#1d4ed8" stroke-width="2" fill="none" marker-end="url(#b)">
+    <path d="M170 150 L235 100"/>
+    <path d="M170 170 L235 220"/>
+    <path d="M395 90 L460 90"/>
+    <path d="M395 230 L460 230"/>
+  </g>
+  <text x="360" y="300" text-anchor="middle" font-size="13" fill="#6b7280">Conceptual diagram. No images of people are shown.</text>
+</svg>
