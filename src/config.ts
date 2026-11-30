@@ -62,30 +62,45 @@ export const siteConfig = {
     },
     {
       name: "Step Counter", icon: "/icons/step-counter.svg", image: "/diagrams/step-counter.svg",
+      tagline: "Counts walking steps from simulated accelerometer data",
+      status: "Class project",
+      period: "Nov 2025",
       description:
         "Built in MakeCode Arcade in November 2025. A sensor-based program that counts steps from simulated accelerometer data, detecting walking motions in a computer science class.",
       skills: ["MakeCode Arcade", "TypeScript", "Data Analysis"],
     },
     {
       name: "Facial Recognition Model", icon: "/icons/facial-recognition.svg", image: "/diagrams/facial-pipeline.svg",
+      tagline: "A model that labels people in school photos, at 85% accuracy on held-out images",
+      status: "Built",
+      role: "Model training and testing",
       description:
         "Built a facial recognition model in Python in Google Colab. The first model reached 60% against an 80% target; switching from asking for help to learning the method myself on YouTube, and adding more than five layers, got it to 85%, measured on a validation dataset kept separate from the training images. Built during my Engineering Pathway at Charles R. Drew Senior Academy.",
       skills: ["Python", "Machine Learning", "Computer Vision"],
     },
     {
       name: "Skittles Sorting Robot", icon: "/icons/skittles-robot.svg", image: "/photos/skittles-wiring.jpg",
+      tagline: "A robot that reads each Skittle's color and sorts a full bag",
+      status: "Built",
+      period: "2023",
       description:
         "Built in 2023. A robot that reads each Skittle's color with an RGB sensor, then sorts and counts a full traditional bag by color, across five colors. I built it in phases: wired the servos first, then added the color sensor and programmed the sorting logic in MicroPython.",
       skills: ["MicroPython", "Computer Vision", "AutoCAD"],
     },
     {
       name: "Pinball Machine", icon: "/icons/pinball.svg", image: "/photos/pinball-flipper.jpg",
+      tagline: "A working pinball machine, designed in AutoCAD and wired by hand",
+      status: "Built",
+      period: "2024 to 2025",
       description:
         "Built in 2025. A working pinball machine I designed in AutoCAD and built end to end: parts cut on a laser cutter, components 3D printed, electronics hand-wired and soldered.",
       skills: ["AutoCAD", "Hardware", "Soldering"],
     },
     {
       name: "Esports Arena Proposal", icon: "/icons/esports.svg",
+      tagline: "A mobile esports arena plan for about 300 students, with a weekly stream",
+      status: "Proposal",
+      period: "Aug 2024",
       description:
         "Proposed a mobile esports arena in the school theater for about 300 students, with a weekly streaming schedule. Reviewed the first broadcast with viewer analytics and debriefed the team on what to improve.",
       skills: ["Leadership", "Data Analysis", "Broadcasting"],

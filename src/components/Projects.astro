@@ -83,7 +83,7 @@ const hasProjects = siteConfig.projects && siteConfig.projects.length > 0;
                         {project.image && (
                           <img
                             src={project.image}
-                            alt={`${project.name} photo`}
+                            alt={project.image.startsWith("/diagrams/") ? `${project.name} diagram` : `${project.name} photo`}
                             loading="lazy"
                             class="w-full max-w-md rounded-lg border border-gray-200 mb-4"
                           />
