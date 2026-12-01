@@ -9,6 +9,12 @@ export const siteConfig = {
     linkedin: "https://www.linkedin.com/in/chase-griffin-259587326",
     github: "https://github.com/chasegriffin-dev",
   },
+  aboutPhotos: [
+    { src: "/photos/chase-roxy-portrait.webp", alt: "Chase Griffin in a black suit at the Coca-Cola Roxy in Atlanta" },
+    { src: "/photos/chase-rotary-atlanta.webp", alt: "Chase Griffin in a suit on stage at the Rotary Club of Atlanta", caption: "Rotary Club of Atlanta" },
+    { src: "/photos/chase-with-andrew-young.webp", alt: "Chase Griffin shaking hands with Andrew Young", caption: "Chase Griffin with Andrew Young" },
+    { src: "/photos/chase-with-timothy.webp", alt: "Chase Griffin standing with Timothy, former president of Chick-fil-A", caption: "Chase Griffin with Timothy, former president of Chick-fil-A" },
+  ],
   aboutMe:
     "I'm Chase Griffin, an engineer who learns by building. I've built robots that sort by color, games in TypeScript, and an esports broadcast plan for about 300 students.\n\nNow I'm an AI major at Illinois Tech, first in my family to attend college. My team built Money Mentor, a live budget app with an AI mentor, and I built its front end. I also run Laissez Labs, an AI-agent business with one client so far.\n\nI interned at T. Dallas Smith & Company, where I evaluated AI tools for commercial real estate, including a CRM benchmark that leadership acted on. I'm looking for work where hardware, software, and clear communication meet.",
   skills: [
@@ -30,7 +36,7 @@ export const siteConfig = {
   ],
   projects: [
     {
-      name: "Laissez Labs (AgentHQ)", icon: "/icons/laissez-labs.svg", image: "/diagrams/laissez-routing.svg",
+      name: "Laissez Labs (AgentHQ)", categories: ["AI"], icon: "/icons/laissez-labs.svg", image: "/diagrams/laissez-routing.svg",
       tagline: "AI agents that research and draft, with a human who reviews every release",
       status: "Active",
       role: "Founder: agent system and model routing",
@@ -40,7 +46,11 @@ export const siteConfig = {
       skills: ["Agentic AI", "LLM Prompt Design", "Python"],
     },
     {
-      name: "Money Mentor", icon: "/icons/money-mentor.svg", image: "/photos/money-mentor.jpg",
+      name: "Money Mentor", size: "lg", categories: ["AI", "Apps"], icon: "/icons/money-mentor.svg", image: "/photos/money-mentor-mentor.webp",
+      gallery: [
+        { src: "/photos/money-mentor-hero.webp", alt: "Money Mentor landing page" },
+        { src: "/photos/money-mentor.webp", alt: "Money Mentor landing page, earlier capture" },
+      ],
       description:
         "A first-time budgeter asks: can I afford a $180 concert ticket with $366 left and 12 days to payday? Money Mentor answers from the student's own numbers, with no bank login, and asks before changing anything. Built by a four-person team in a CS100 class with mentorship from Arpitha Kancherla of JPMorgan Chase. I built the Next.js front end, the workflow diagram, and the team logo. Features include safe-to-spend, AI categorization across 14 spending categories, savings goals, bill tracking, a debt consolidation tool, and a budget forecast.",
       tagline: "Answers \"can I afford this?\" from a student's own numbers, with no bank login",
@@ -51,7 +61,11 @@ export const siteConfig = {
       skills: ["Next.js", "TypeScript", "Agentic AI", "Data Visualization"],
     },
     {
-      name: "StudyHub", icon: "/icons/studyhub.svg", image: "/photos/studyhub.jpg",
+      name: "StudyHub", size: "lg", categories: ["Apps", "AI"], icon: "/icons/studyhub.svg", image: "/photos/studyhub-dashboard.webp",
+      gallery: [
+        { src: "/photos/studyhub.webp", alt: "StudyHub guest dashboard" },
+        { src: "/photos/studyhub-landing.webp", alt: "StudyHub landing page" },
+      ],
       description:
         "Missing one deadline can cost a scholarship or an application. StudyHub puts coursework, deadlines, applications, and clubs in one workspace for high school and college students, with AI tools for planning: smart priority scoring, deadline discovery, an essay coach, a study assistant chat, and a tutor marketplace. I built it as the sole developer and founder, inside a cybersecurity masterclass.",
       tagline: "One workspace for every deadline, with AI planning help",
@@ -61,16 +75,11 @@ export const siteConfig = {
       skills: ["React", "TypeScript", "Supabase", "Agentic AI"],
     },
     {
-      name: "Step Counter", icon: "/icons/step-counter.svg", image: "/diagrams/step-counter.svg",
-      tagline: "Counts walking steps from simulated accelerometer data",
-      status: "Class project",
-      period: "Nov 2025",
-      description:
-        "Built in MakeCode Arcade in November 2025. A sensor-based program that counts steps from simulated accelerometer data, detecting walking motions in a computer science class.",
-      skills: ["MakeCode Arcade", "TypeScript", "Data Analysis"],
-    },
-    {
-      name: "Facial Recognition Model", icon: "/icons/facial-recognition.svg", image: "/diagrams/facial-pipeline.svg",
+      name: "Facial Recognition Model", categories: ["AI"], icon: "/icons/facial-recognition.svg", image: "/diagrams/facial-pipeline.svg",
+      gallery: [
+        { src: "/photos/facial-colab-model-layers.webp", alt: "Keras model in Google Colab: dense layers of 512, 256, 128, 64 and 32 neurons feeding a 38-class softmax output", wide: true },
+        { src: "/photos/facial-colab-data-loader.webp", alt: "Google Colab data loader that converts each photo to a grayscale tensor and holds out every ninth image for testing", wide: true },
+      ],
       tagline: "A model that labels people in school photos, at 85% accuracy on held-out images",
       status: "Built",
       role: "Model training and testing",
@@ -79,7 +88,10 @@ export const siteConfig = {
       skills: ["Python", "Machine Learning", "Computer Vision"],
     },
     {
-      name: "Skittles Sorting Robot", icon: "/icons/skittles-robot.svg", image: "/photos/skittles-wiring.jpg",
+      name: "Skittles Sorting Robot", categories: ["Hardware"], icon: "/icons/skittles-robot.svg", image: "/photos/skittles-servo-wiring.webp",
+      gallery: [
+        { src: "/photos/skittles-rgb-wiring.webp", alt: "Hand-drawn wiring table for the RGB color sensor" },
+      ],
       tagline: "A robot that reads each Skittle's color and sorts a full bag",
       status: "Built",
       period: "2023",
@@ -88,7 +100,19 @@ export const siteConfig = {
       skills: ["MicroPython", "Computer Vision", "AutoCAD"],
     },
     {
-      name: "Pinball Machine", icon: "/icons/pinball.svg", image: "/photos/pinball-flipper.jpg",
+      name: "Pinball Machine", size: "lg", categories: ["Hardware"], icon: "/icons/pinball.svg", image: "/photos/pinball-flipper-wiring.webp",
+      gallery: [
+        { src: "/photos/pinball-flipper.webp", alt: "Pinball flipper close-up" },
+        { src: "/photos/pinball-solenoids.webp", alt: "Flipper solenoids mounted under the playfield" },
+        { src: "/photos/pinball-power-wiring.webp", alt: "Power supply and relay wiring" },
+        { src: "/photos/pinball-launcher-1.webp", alt: "Ball launcher plunger" },
+        { src: "/photos/pinball-launcher-2.webp", alt: "Launcher spring mount" },
+        { src: "/photos/pinball-launcher-3.webp", alt: "Laser-cut launcher assembly" },
+        { src: "/photos/pinball-target-yellow.webp", alt: "Laser-engraved yellow target" },
+        { src: "/photos/pinball-target-red.webp", alt: "Laser-engraved red target" },
+        { src: "/photos/pinball-playfield.webp", alt: "Finished playfield with bumpers and flippers" },
+        { src: "/photos/pinball-cad.webp", alt: "CAD sketch of target and bumper parts" },
+      ],
       tagline: "A working pinball machine, designed in AutoCAD and wired by hand",
       status: "Built",
       period: "2024 to 2025",
@@ -97,7 +121,7 @@ export const siteConfig = {
       skills: ["AutoCAD", "Hardware", "Soldering"],
     },
     {
-      name: "Esports Arena Proposal", icon: "/icons/esports.svg",
+      name: "Esports Arena Proposal", categories: ["Leadership"], icon: "/icons/esports.svg",
       tagline: "A mobile esports arena plan for about 300 students, with a weekly stream",
       status: "Proposal",
       period: "Aug 2024",
@@ -126,6 +150,11 @@ export const siteConfig = {
         "Worked five days a week under the CEO in commercial real estate fundamentals, client relationships, and executive presentation",
         "Built a network of 50+ brokerage, development, and civic leaders across Atlanta",
       ],
+      photos: [
+        { src: "/photos/ktp-lounge-group.webp", alt: "Knowledge Transfer Program interns gathered around Andrew Young", caption: "Knowledge Transfer Program cohort" },
+        { src: "/photos/chase-with-andrew-young.webp", alt: "Chase Griffin shaking hands with Andrew Young", caption: "Chase Griffin with Andrew Young" },
+        { src: "/photos/chase-with-timothy.webp", alt: "Chase Griffin standing with Timothy, former president of Chick-fil-A", caption: "Chase Griffin with Timothy, former president of Chick-fil-A" },
+      ],
     },
     {
       company: "T. Dallas Smith & Company",
@@ -136,6 +165,12 @@ export const siteConfig = {
         "Presented the two-platform comparison to senior leadership",
         "Mentored by President Leonte Benton, who led my school-year internship",
         "Mentored by David Holden",
+      ],
+      photos: [
+        { src: "/photos/chase-roxy-selfie.webp", alt: "Chase Griffin at the Coca-Cola Roxy", position: "right center" },
+        { src: "/photos/internship-atlanta-view.webp", alt: "View of downtown Atlanta from the office" },
+        { src: "/photos/internship-event-venue.webp", alt: "Event hall set for a gala dinner" },
+        { src: "/photos/internship-event-floor.webp", alt: "Event floor with a red carpet and dinner tables" },
       ],
     },
     {

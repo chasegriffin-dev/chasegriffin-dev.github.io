@@ -13,6 +13,15 @@ import { siteConfig } from "../config";
     style={`background: radial-gradient(ellipse 800px 1200px at 0% 0%, ${siteConfig.accentColor}40 0%, ${siteConfig.accentColor}25 20%, ${siteConfig.accentColor}10 40%, rgba(255, 255, 255, 0.3) 70%, rgba(255, 255, 255, 0.8) 90%, white 100%)`}
   >
   </div>
+  <div aria-hidden="true" class="hero-glow absolute inset-0 -z-10 pointer-events-none"></div>
+  <svg aria-hidden="true" class="hero-grid-accent absolute inset-0 -z-10 size-full pointer-events-none">
+    <defs>
+      <pattern x="50%" y={-1} id="hero-grid-accent" width={200} height={200} patternUnits="userSpaceOnUse">
+        <path d="M.5 200V.5H200" fill="none" stroke={siteConfig.accentColor} stroke-width="1.5"></path>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#hero-grid-accent)" stroke-width="0"></rect>
+  </svg>
   <svg
     aria-hidden="true"
     class="absolute inset-0 -z-10 size-full stroke-gray-200 [mask-image:radial-gradient(100%_100%_at_top_right,white,transparent)]"
@@ -132,11 +141,11 @@ import { siteConfig } from "../config";
   <div class="md:h-full mx-auto p-8 sm:p-12 md:p-24 flex items-center">
     <div>
       <img
-        src="/avatar.svg"
-        alt="Illustrated avatar of Chase at a laptop"
+        src="/headshot.webp"
+        alt="Headshot of Chase Griffin"
         width="112"
         height="112"
-        class="mb-4 w-24 h-24 md:w-28 md:h-28 rounded-full shadow-lg ring-4 ring-white animate-fade-in"
+        class="headshot mb-4 w-24 h-24 md:w-28 md:h-28 rounded-full object-cover shadow-lg ring-4 ring-white animate-fade-in transition-transform duration-500 motion-safe:hover:scale-105 motion-safe:hover:-rotate-3"
       />
       <h2
         class="text-pretty text-xl sm:text-2xl md:text-5xl font-bold tracking-tight text-gray-700 animate-fade-in"
@@ -154,6 +163,10 @@ import { siteConfig } from "../config";
         class="mt-4 sm:mt-6 md:mt-8 text-pretty text-base sm:text-lg md:text-xl/8 font-medium text-gray-600 animate-fade-in animation-delay-400"
       >
         {siteConfig.title}
+      </p>
+      <p class="mt-3 text-base sm:text-lg md:text-2xl font-semibold text-gray-800 animate-fade-in animation-delay-400">
+        <span class="visually-hidden">I build AI agents, robots, full-stack apps, and data-driven prototypes.</span>
+        <span aria-hidden="true">I build <span id="role-rotator" style={`color: ${siteConfig.accentColor}`}>AI agents</span><span class="role-caret" style={`background: ${siteConfig.accentColor}`}></span></span>
       </p>
       <div class="mt-8 flex flex-wrap gap-3 sm:gap-4 animate-fade-in animation-delay-600">
         <a
@@ -344,3 +357,65 @@ import { siteConfig } from "../config";
     animation-delay: 0.6s;
   }
 </style>
+
+<style>
+  .hero-glow {
+    background: radial-gradient(520px circle at var(--hx, 75%) var(--hy, 20%),
+      color-mix(in srgb, var(--accent-color) 16%, transparent), transparent 65%);
+    transition: background 0.2s ease-out;
+  }
+  .hero-grid-accent {
+    opacity: 0;
+    -webkit-mask-image: radial-gradient(260px circle at var(--hx, 75%) var(--hy, 20%), black, transparent 70%);
+    mask-image: radial-gradient(260px circle at var(--hx, 75%) var(--hy, 20%), black, transparent 70%);
+    transition: opacity 0.4s ease;
+  }
+  #hero:hover .hero-grid-accent { opacity: 0.55; }
+  .role-caret { display: inline-block; width: 3px; height: 1em; margin-left: 4px; vertical-align: -0.12em; border-radius: 2px; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes ring-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-color) 45%, transparent), 0 10px 15px -3px rgb(0 0 0 / 0.15); }
+    50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent-color) 0%, transparent), 0 10px 15px -3px rgb(0 0 0 / 0.15); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .role-caret { animation: blink 1s steps(1) infinite; }
+    .headshot { animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both, ring-pulse 3s ease-in-out 1s infinite; }
+  }
+  @media (hover: none) { .hero-grid-accent { opacity: 0.35; } }
+</style>
+
+<script>
+  const hero = document.getElementById("hero");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (hero && !reduce) {
+    let raf = 0;
+    hero.addEventListener("pointermove", (e) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = hero.getBoundingClientRect();
+        hero.style.setProperty("--hx", `${e.clientX - r.left}px`);
+        hero.style.setProperty("--hy", `${e.clientY - r.top}px`);
+      });
+    });
+  }
+
+  const el = document.getElementById("role-rotator");
+  const roles = ["AI agents", "robots that sort by color", "full-stack apps", "data-driven prototypes"];
+  if (el && !reduce) {
+    let i = 0, n = roles[0].length, deleting = true;
+    const tick = () => {
+      const word = roles[i];
+      if (deleting) {
+        n--;
+        if (n <= 0) { deleting = false; i = (i + 1) % roles.length; }
+      } else {
+        n++;
+        if (n >= roles[i].length) { deleting = true; el.textContent = roles[i]; setTimeout(tick, 1800); return; }
+      }
+      el.textContent = roles[i].slice(0, Math.max(n, 0)) || "\u00a0";
+      setTimeout(tick, deleting ? 40 : 75);
+    };
+    setTimeout(tick, 2200);
+  }
+</script>

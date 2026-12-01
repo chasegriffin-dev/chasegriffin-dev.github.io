@@ -1,0 +1,117 @@
+---
+import Base from "../../layouts/Base.astro";
+import { siteConfig } from "../../config";
+import { slugify } from "../../lib/slug";
+
+export function getStaticPaths() {
+  return siteConfig.projects.map((project: any, index: number) => ({
+    params: { slug: slugify(project.name) },
+    props: { project, index },
+  }));
+}
+
+const { project, index } = Astro.props as { project: any; index: number };
+const slug = slugify(project.name);
+const all = siteConfig.projects as any[];
+const nextProject = all[(index + 1) % all.length];
+const gallery = (project.gallery ?? []) as { src: string; alt: string; wide?: boolean }[];
+const isDiagram = project.image?.endsWith(".svg");
+const facts = [["Role", project.role], ["Team", project.team], ["Period", project.period]].filter(([, v]) => v);
+---
+
+<Base title={`${project.name} · ${siteConfig.name}`} description={project.tagline}>
+  <main class="max-w-5xl mx-auto px-6 sm:px-10 pt-20 md:pt-28 pb-20">
+    <a href="/#projects" class="inline-flex items-center gap-1 text-sm font-medium text-gray-600 hover:text-gray-900">← All projects</a>
+
+    <header class="mt-6">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="text-sm font-mono" style={{ color: siteConfig.accentColor }}>{String(index + 1).padStart(2, "0")}</span>
+        {project.status && <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-green-100 text-green-800">{project.status}</span>}
+        {(project.categories ?? []).map((c: string) => (
+          <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-700">{c}</span>
+        ))}
+      </div>
+      <h1 class="mt-3 text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-gray-900">
+        {project.icon && <img src={project.icon} alt="" width="44" height="44" class="inline-block mr-3 align-middle" />}
+        {project.name}
+      </h1>
+      {project.tagline && <p class="mt-4 text-lg sm:text-xl text-gray-700 font-medium max-w-3xl">{project.tagline}</p>}
+      <div class="mt-6 flex flex-wrap items-end gap-x-10 gap-y-4">
+        {facts.length > 0 && (
+          <dl class="flex flex-wrap gap-x-8 gap-y-3">
+            {facts.map(([label, value]) => (
+              <div>
+                <dt class="text-xs uppercase tracking-wide text-gray-500">{label}</dt>
+                <dd class="text-sm text-gray-800">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        {project.link && (
+          <a href={project.link} target="_blank" rel="noopener noreferrer"
+            class="px-5 py-2.5 rounded-full text-white font-semibold text-sm shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
+            style={`background-color: ${siteConfig.accentColor}`}>
+            Visit live site ↗
+          </a>
+        )}
+      </div>
+    </header>
+
+    {project.image && (
+      <img
+        src={project.image}
+        alt={`${project.name} main image`}
+        data-zoom={slug}
+        style={`view-transition-name: cover-${slug}`}
+        class={`mt-10 w-full max-h-[70vh] rounded-2xl border border-gray-200 bg-white shadow-sm ${isDiagram ? "object-contain p-6" : "object-cover object-top"}`}
+      />
+    )}
+
+    <section class="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-10">
+      <div class="lg:col-span-2 reveal">
+        <h2 class="text-2xl font-bold text-gray-900">Overview</h2>
+        <p class="mt-4 text-base sm:text-lg leading-relaxed text-gray-600">{project.description}</p>
+      </div>
+      {project.skills?.length > 0 && (
+        <aside class="reveal">
+          <h2 class="text-2xl font-bold text-gray-900">Built with</h2>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {project.skills.map((s: string) => (
+              <span class="px-3 py-1.5 bg-gray-900 text-white rounded-lg text-sm font-medium">{s}</span>
+            ))}
+          </div>
+        </aside>
+      )}
+    </section>
+
+    {gallery.length > 0 && (
+      <section class="mt-14">
+        <h2 class="text-2xl font-bold text-gray-900">Gallery</h2>
+        <p class="mt-1 text-sm text-gray-500">Click any photo to enlarge it.</p>
+        <div class="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-3">
+          {gallery.map((p) => (
+            <figure class={`reveal ${p.wide ? "col-span-full" : ""}`}>
+              <img
+                src={p.src}
+                alt={p.alt}
+                data-zoom={slug}
+                data-caption={p.alt}
+                loading="lazy"
+                decoding="async"
+                class={`w-full rounded-lg border border-gray-200 transition-transform duration-300 motion-safe:hover:scale-[1.02] ${p.wide ? "h-auto" : "aspect-square object-cover"}`}
+              />
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <nav class="mt-16 pt-8 border-t border-gray-200 flex flex-wrap items-center justify-between gap-4">
+      <a href="/#projects" class="text-sm font-medium text-gray-600 hover:text-gray-900">← All projects</a>
+      <a href={`/projects/${slugify(nextProject.name)}/`} class="group text-right">
+        <span class="block text-xs uppercase tracking-wide text-gray-500">Next project</span>
+        <span class="text-lg font-bold text-gray-900 group-hover:underline underline-offset-4">{nextProject.name} →</span>
+      </a>
+    </nav>
+  </main>
+</Base>

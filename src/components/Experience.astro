@@ -34,7 +34,7 @@ const hasExperience = siteConfig.experience && siteConfig.experience.length > 0;
                   )}
 
                   {/* Experience card */}
-                  <div class="bg-white rounded-lg shadow-sm border border-gray-100 p-4 sm:p-5 md:p-6 hover:shadow-md transition-shadow duration-300">
+                  <div class="reveal spotlight relative bg-white rounded-lg shadow-sm border border-gray-100 p-4 sm:p-5 md:p-6 hover:shadow-md transition-shadow duration-300">
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
                       <div>
                         <h3 class="text-lg sm:text-xl font-semibold text-gray-900">
@@ -62,6 +62,24 @@ const hasExperience = siteConfig.experience && siteConfig.experience.length > 0;
                         </li>
                       ))}
                     </ul>
+                    {exp.photos && exp.photos.length > 0 && (
+                      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-4">
+                        {exp.photos.map((photo) => (
+                          <figure>
+                            <img
+                              src={photo.src}
+                              alt={photo.alt}
+                              data-zoom={`${exp.company}-${exp.title}`}
+                              loading="lazy"
+                              decoding="async"
+                              style={photo.position ? `object-position: ${photo.position}` : undefined}
+                              class="w-full aspect-square object-cover object-top rounded-md border border-gray-200"
+                            />
+                            {photo.caption && <figcaption class="mt-1 text-xs text-gray-500 leading-snug">{photo.caption}</figcaption>}
+                          </figure>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               ))}
