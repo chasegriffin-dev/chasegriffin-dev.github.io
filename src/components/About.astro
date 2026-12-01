@@ -5,7 +5,7 @@ import { siteConfig } from "../config";
 <section id="about" class="p-8 sm:p-12 md:p-16 lg:p-24">
   <div>
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
-      <div class="lg:col-span-4 lg:sticky lg:top-24">
+      <div class="lg:col-span-4">
         <h2
           class="text-3xl sm:text-4xl md:text-5xl xl:text-7xl font-bold text-gray-900"
         >
@@ -16,7 +16,11 @@ import { siteConfig } from "../config";
           style={`background-color: ${siteConfig.accentColor}`}
         >
         </div>
-          <img src="/mockups/about-code.svg" alt="Code-style card summarizing Chase: AI major, Finance minor, Illinois Tech Honors" loading="lazy" decoding="async" class="reveal hidden lg:block mt-10 w-full max-w-sm rounded-2xl shadow-xl ring-1 ring-black/5 transition-transform duration-500 motion-safe:hover:-rotate-1 motion-safe:hover:scale-[1.02]" />
+          <div class="hidden lg:flex flex-col gap-5 mt-8 max-w-[300px] xl:max-w-[330px]">
+            <img src="/mockups/about-code.svg" alt="Code-style card summarizing Chase: AI major, Finance minor, Illinois Tech Honors" loading="lazy" decoding="async" class="reveal w-full max-w-sm rounded-2xl shadow-xl ring-1 ring-black/5 transition-transform duration-500 motion-safe:hover:-rotate-1 motion-safe:hover:scale-[1.02]" />
+            <img src="/mockups/side-route.svg" alt="Illustrated route from Atlanta to Chicago" loading="lazy" decoding="async" class="reveal w-full max-w-sm rounded-2xl shadow-xl ring-1 ring-black/5 transition-transform duration-500 motion-safe:hover:-rotate-1 motion-safe:hover:scale-[1.02]" />
+            <img src="/mockups/side-toolkit.svg" alt="Toolkit grouped into AI and ML, build, and business skills" loading="lazy" decoding="async" class="reveal w-full max-w-sm rounded-2xl shadow-xl ring-1 ring-black/5 transition-transform duration-500 motion-safe:hover:-rotate-1 motion-safe:hover:scale-[1.02]" />
+          </div>
       </div>
 
       <div class="lg:col-span-8 space-y-8">

@@ -144,6 +144,7 @@ export const siteConfig = {
     {
       company: "Laissez Labs",
       title: "Founder",
+      visual: { src: "/mockups/exp-laissez.svg", alt: "AgentHQ pipeline: tasks classified by difficulty, routed to a mid- or top-tier model, verified, then reviewed and published by Chase" },
       dateRange: "Oct 2026 - Present",
       bullets: [
         "Designed an AI agent system (AgentHQ) and a cost-aware model-routing layer",
@@ -154,6 +155,7 @@ export const siteConfig = {
     {
       company: "T. Dallas Smith & Company",
       title: "Knowledge Transfer Program, Summer Intern",
+      visual: { src: "/mockups/exp-ktp.svg", alt: "Illustrated network of 50+ brokerage, development, and civic leaders across Atlanta" },
       dateRange: "Jun 2026 - Jul 2026",
       bullets: [
         "Selected as a high school student for a summer cohort usually reserved for college students, an exception made by CEO T. Dallas Smith because of my work ethic during the school year",
@@ -169,6 +171,7 @@ export const siteConfig = {
     {
       company: "T. Dallas Smith & Company",
       title: "Engineering Intern",
+      visual: { src: "/mockups/exp-tds-intern.svg", alt: "AI tool evaluation funnel from research to shortlist to a Salesforce vs HubSpot comparison, ending in HubSpot adopted" },
       dateRange: "Oct 2025 - May 2026",
       bullets: [
         "Evaluated AI tools for commercial real estate work, including a CRM benchmark of Salesforce and HubSpot; leadership chose HubSpot",
@@ -188,6 +191,7 @@ export const siteConfig = {
     {
       company: "Handshake AI",
       title: "AI Contractor",
+      visual: { src: "/mockups/exp-handshake.svg", alt: "Model training loop: prompts and responses are rated and corrected, improving quality over rounds" },
       dateRange: "Sep 2026 - Present",
       bullets: [
         "Remote contract work training basic AI models",
@@ -196,6 +200,7 @@ export const siteConfig = {
     {
       company: "Epix 360 Experience",
       title: "Customer Service Representative",
+      visual: { src: "/mockups/exp-epix.svg", alt: "Omnichannel support flow from phone, email, chat, and in person into CRM records, then resolve, escalate, or update" },
       dateRange: "Jul 2023 - Jul 2025",
       bullets: [
         "Resolved customer inquiries across phone, email, chat, and in person",
