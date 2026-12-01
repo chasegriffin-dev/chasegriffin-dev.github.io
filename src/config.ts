@@ -48,8 +48,14 @@ export const siteConfig = {
     {
       name: "Money Mentor", size: "lg", categories: ["AI", "Apps"], icon: "/icons/money-mentor.svg", image: "/photos/money-mentor-mentor.webp",
       gallery: [
+        { src: "/photos/mm-ai-mentor.webp", alt: "AI Mentor chat answering \"Can I afford a concert ticket?\" from the student's own bills and payday (demo numbers)", wide: true },
+        { src: "/photos/mm-dashboard.webp", alt: "Overview dashboard with safe-to-spend and a timeline to payday (demo numbers)", wide: true },
+        { src: "/photos/mm-forecast.webp", alt: "Machine-learning spending forecast by category, with monthly budgets (demo numbers)", wide: true },
+        { src: "/photos/mm-receipt-scan.webp", alt: "Add expense panel with receipt scanning and AI category suggestions" },
+        { src: "/photos/mm-debt.webp", alt: "Debt consolidation calculator with APR, term, and fee controls" },
+        { src: "/photos/mm-goals.webp", alt: "Savings goal tracker (demo numbers)" },
+        { src: "/photos/mm-bills.webp", alt: "Upcoming bills list with mark-paid buttons (demo numbers)" },
         { src: "/photos/money-mentor-hero.webp", alt: "Money Mentor landing page" },
-        { src: "/photos/money-mentor.webp", alt: "Money Mentor landing page, earlier capture" },
       ],
       description:
         "A first-time budgeter asks: can I afford a $180 concert ticket with $366 left and 12 days to payday? Money Mentor answers from the student's own numbers, with no bank login, and asks before changing anything. Built by a four-person team in a CS100 class with mentorship from Arpitha Kancherla of JPMorgan Chase. I built the Next.js front end, the workflow diagram, and the team logo. Features include safe-to-spend, AI categorization across 14 spending categories, savings goals, bill tracking, a debt consolidation tool, and a budget forecast.",
@@ -171,6 +177,8 @@ export const siteConfig = {
         { src: "/photos/internship-atlanta-view.webp", alt: "View of downtown Atlanta from the office" },
         { src: "/photos/internship-event-venue.webp", alt: "Event hall set for a gala dinner" },
         { src: "/photos/internship-event-floor.webp", alt: "Event floor with a red carpet and dinner tables" },
+        { src: "/photos/internship-roxy-suit.webp", alt: "Chase Griffin in a suit in front of the Coca-Cola Roxy sign" },
+        { src: "/photos/internship-suit-portrait.webp", alt: "Chase Griffin in a black suit and tie" },
       ],
     },
     {
