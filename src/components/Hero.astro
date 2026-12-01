@@ -138,8 +138,13 @@ import { siteConfig } from "../config";
       height="100%"
       stroke-width={0}></rect>
   </svg>
+  <div aria-hidden="true" class="hero-collage hidden min-[1440px]:block absolute right-10 top-1/2 -translate-y-1/2 w-[300px] h-[440px] pointer-events-none">
+    <img src="/photos/money-mentor-mentor.webp" alt="" class="hc hc-1 absolute top-0 right-0 w-[290px] aspect-[4/3] object-cover object-left rounded-2xl shadow-2xl ring-4 ring-white" />
+    <img src="/photos/studyhub-dashboard.webp" alt="" class="hc hc-2 absolute top-[150px] left-[-30px] w-[270px] aspect-[4/3] object-cover object-top rounded-2xl shadow-2xl ring-4 ring-white" />
+    <img src="/photos/pinball-flipper-wiring.webp" alt="" class="hc hc-3 absolute bottom-0 right-[10px] w-[220px] aspect-square object-cover rounded-2xl shadow-2xl ring-4 ring-white" />
+  </div>
   <div class="md:h-full mx-auto p-8 sm:p-12 md:p-24 flex items-center">
-    <div>
+    <div class="min-[1440px]:max-w-[1000px]">
       <img
         src="/headshot.webp"
         alt="Headshot of Chase Griffin"
@@ -382,6 +387,15 @@ import { siteConfig } from "../config";
     .headshot { animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both, ring-pulse 3s ease-in-out 1s infinite; }
   }
   @media (hover: none) { .hero-grid-accent { opacity: 0.35; } }
+  .hc-1 { rotate: 6deg; }
+  .hc-2 { rotate: -5deg; }
+  .hc-3 { rotate: 3deg; }
+  @keyframes float { 50% { translate: 0 -10px; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-collage .hc { animation: float 6s ease-in-out infinite; }
+    .hero-collage .hc-2 { animation-delay: -2s; }
+    .hero-collage .hc-3 { animation-delay: -4s; }
+  }
 </style>
 
 <script>

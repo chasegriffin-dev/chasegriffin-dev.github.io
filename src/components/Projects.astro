@@ -32,12 +32,13 @@ const categories = ["All", ...Array.from(new Set(projects.flatMap((p: any) => p.
       <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 grid-flow-dense">
         {projects.map((project: any, index: number) => {
           const slug = slugify(project.name);
-          const big = project.size === "lg";
-          const isDiagram = project.image?.endsWith(".svg");
+          const big = project.size === "lg" || project.size === "full";
+          const full = project.size === "full";
+          const isDiagram = project.image?.startsWith("/diagrams/");
           return (
             <article
               data-cats={(project.categories ?? []).join(",")}
-              class={`project-card reveal group spotlight relative flex flex-col rounded-2xl border border-gray-200 bg-gray-50 p-5 sm:p-6 transition-all duration-300 hover:bg-white hover:shadow-xl hover:-translate-y-1 ${big ? "md:col-span-2" : ""}`}
+              class={`project-card reveal group spotlight relative flex flex-col rounded-2xl border border-gray-200 bg-gray-50 p-5 sm:p-6 transition-all duration-300 hover:bg-white hover:shadow-xl hover:-translate-y-1 ${full ? "md:col-span-2 lg:col-span-3" : big ? "md:col-span-2" : ""}`}
             >
               <div class="flex items-center justify-between gap-3">
                 <span class="text-sm font-mono" style={{ color: siteConfig.accentColor }}>
@@ -57,14 +58,14 @@ const categories = ["All", ...Array.from(new Set(projects.flatMap((p: any) => p.
               </h3>
               {project.tagline && <p class="mt-2 text-sm sm:text-base font-semibold text-gray-700">{project.tagline}</p>}
               {project.image && (
-                <div class="mt-4 overflow-hidden rounded-lg border border-gray-200 bg-white">
+                <div class={`relative mt-4 flex-1 overflow-hidden rounded-lg border border-gray-200 bg-white ${full ? "aspect-[12/5]" : big ? "min-h-[280px]" : "min-h-[220px]"}`}>
                   <img
                     src={project.image}
                     alt={`${project.name} preview`}
                     loading="lazy"
                     decoding="async"
                     style={`view-transition-name: cover-${slug}`}
-                    class={`w-full ${big ? "aspect-[16/8]" : "aspect-[4/3]"} ${isDiagram ? "object-contain p-3" : "object-cover object-top"} transition-transform duration-500 motion-safe:group-hover:scale-105`}
+                    class={`absolute inset-0 w-full h-full ${isDiagram ? "object-contain p-3" : "object-cover object-top"} transition-transform duration-500 motion-safe:group-hover:scale-105`}
                   />
                 </div>
               )}

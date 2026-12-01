@@ -15,7 +15,7 @@ const slug = slugify(project.name);
 const all = siteConfig.projects as any[];
 const nextProject = all[(index + 1) % all.length];
 const gallery = (project.gallery ?? []) as { src: string; alt: string; wide?: boolean }[];
-const isDiagram = project.image?.endsWith(".svg");
+const isDiagram = project.image?.startsWith("/diagrams/");
 const facts = [["Role", project.role], ["Team", project.team], ["Period", project.period]].filter(([, v]) => v);
 ---
 

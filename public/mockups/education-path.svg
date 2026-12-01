@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 500" font-family="IBM Plex Mono, ui-monospace, Menlo, monospace">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+<rect width="560" height="500" rx="22" fill="url(#g)"/>
+<g transform="translate(400 70)" fill="#fff" opacity=".95">
+<polygon points="0,30 70,0 140,30 70,60"/><path d="M28 44 v30 c0 14 84 14 84 0 v-30 l-42 18z" opacity=".85"/>
+<line x1="128" y1="34" x2="128" y2="80" stroke="#fff" stroke-width="4"/><circle cx="128" cy="84" r="7"/>
+</g>
+<text x="36" y="64" font-size="14" fill="#c7d2fe" letter-spacing="2">EDUCATION PATH</text>
+<text x="36" y="104" font-size="28" font-weight="700" fill="#fff">B.S. Artificial</text>
+<text x="36" y="138" font-size="28" font-weight="700" fill="#fff">Intelligence</text>
+<text x="36" y="168" font-size="16" fill="#e0e7ff">Minor in Finance</text>
+<line x1="64" y1="222" x2="64" y2="402" stroke="#fff" stroke-opacity=".4" stroke-width="3"/>
+<circle cx="64" cy="222" r="11" fill="#fff"/><text x="92" y="218" font-size="15" fill="#c7d2fe">2022</text><text x="92" y="240" font-size="16" fill="#fff">Engineering Pathway</text>
+<circle cx="64" cy="312" r="11" fill="#fff"/><text x="92" y="308" font-size="15" fill="#c7d2fe">2026</text><text x="92" y="330" font-size="16" fill="#fff">Illinois Tech · Honors</text>
+<circle cx="64" cy="402" r="11" fill="none" stroke="#fff" stroke-width="3"/><text x="92" y="398" font-size="15" fill="#c7d2fe">2030</text><text x="92" y="420" font-size="16" fill="#fff">B.S. (expected)</text>
+<g font-size="13" fill="#fff">
+<rect x="330" y="300" width="194" height="34" rx="17" fill="#ffffff" fill-opacity=".18"/><text x="427" y="322" text-anchor="middle">NSF SPARC Scholar</text>
+<rect x="330" y="344" width="194" height="34" rx="17" fill="#ffffff" fill-opacity=".18"/><text x="427" y="366" text-anchor="middle">Beyond 12 Scholar</text>
+<rect x="330" y="388" width="194" height="34" rx="17" fill="#ffffff" fill-opacity=".18"/><text x="427" y="410" text-anchor="middle">First-gen college</text>
+</g>
+</svg>

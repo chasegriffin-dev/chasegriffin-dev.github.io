@@ -8,7 +8,7 @@ const hasExperience = siteConfig.experience && siteConfig.experience.length > 0;
     <section id="experience" class="p-8 sm:p-12 md:p-16 lg:p-24">
       <div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
-          <div class="lg:col-span-4">
+          <div class="lg:col-span-4 lg:sticky lg:top-24">
             <h2 class="text-3xl sm:text-4xl md:text-5xl xl:text-7xl font-bold text-gray-900">
               Experience
             </h2>
@@ -16,6 +16,7 @@ const hasExperience = siteConfig.experience && siteConfig.experience.length > 0;
               class="w-[75px] h-[5px] mt-2 rounded-full"
               style={`background-color: ${siteConfig.accentColor}`}
             />
+          <img src="/mockups/experience-crm.svg" alt="Illustrative card of the CRM benchmark where leadership chose HubSpot" loading="lazy" decoding="async" class="reveal hidden lg:block mt-10 w-full max-w-sm rounded-2xl shadow-xl ring-1 ring-black/5 transition-transform duration-500 motion-safe:hover:-rotate-1 motion-safe:hover:scale-[1.02]" />
           </div>
 
           <div class="lg:col-span-8">

@@ -121,7 +121,7 @@ export const siteConfig = {
       skills: ["AutoCAD", "Hardware", "Soldering"],
     },
     {
-      name: "Esports Arena Proposal", categories: ["Leadership"], icon: "/icons/esports.svg",
+      name: "Esports Arena Proposal", size: "full", categories: ["Leadership"], icon: "/icons/esports.svg", image: "/mockups/esports-arena.svg",
       tagline: "A mobile esports arena plan for about 300 students, with a weekly stream",
       status: "Proposal",
       period: "Aug 2024",
