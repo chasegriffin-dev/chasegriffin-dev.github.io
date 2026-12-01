@@ -69,7 +69,11 @@ export const siteConfig = {
     {
       name: "StudyHub", size: "lg", categories: ["Apps", "AI"], icon: "/icons/studyhub.svg", image: "/photos/studyhub-dashboard.webp",
       gallery: [
-        { src: "/photos/studyhub.webp", alt: "StudyHub guest dashboard" },
+        { src: "/photos/sh-items.webp", alt: "Deadline list with categories, priority flags, and Today, This Week, and Later views", wide: true },
+        { src: "/photos/sh-calendar.webp", alt: "Monthly calendar with color-coded deadlines", wide: true },
+        { src: "/photos/sh-tutors.webp", alt: "Tutor marketplace search with subject, level, format, availability, and rate filters", wide: true },
+        { src: "/photos/sh-countdown.webp", alt: "Upcoming deadline countdown and workload breakdown chart" },
+        { src: "/photos/sh-focus-timer.webp", alt: "Pomodoro focus timer with daily and weekly stats" },
         { src: "/photos/studyhub-landing.webp", alt: "StudyHub landing page" },
       ],
       description:
