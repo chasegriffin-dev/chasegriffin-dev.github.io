@@ -36,7 +36,7 @@ export const siteConfig = {
   ],
   projects: [
     {
-      name: "Laissez Labs (AgentHQ)", categories: ["AI"], icon: "/icons/laissez-labs.svg", image: "/diagrams/laissez-routing.svg",
+      name: "Laissez Labs (AgentHQ)", gallery: [{ src: "/mockups/exp-laissez.svg", alt: "AgentHQ pipeline: tasks classified, routed to a mid- or top-tier model, verified, then reviewed by Chase", wide: true }], categories: ["AI"], icon: "/icons/laissez-labs.svg", image: "/diagrams/laissez-routing.svg",
       tagline: "AI agents that research and draft, with a human who reviews every release",
       status: "Active",
       role: "Founder: agent system and model routing",
@@ -100,7 +100,7 @@ export const siteConfig = {
     {
       name: "Skittles Sorting Robot", categories: ["Hardware"], icon: "/icons/skittles-robot.svg", image: "/photos/skittles-servo-wiring.webp",
       gallery: [
-        { src: "/photos/skittles-rgb-wiring.webp", alt: "Hand-drawn wiring table for the RGB color sensor" },
+        { src: "/photos/skittles-rgb-wiring.webp", alt: "Hand-drawn wiring table for the RGB color sensor", wide: true },
       ],
       tagline: "A robot that reads each Skittle's color and sorts a full bag",
       status: "Built",
@@ -112,7 +112,7 @@ export const siteConfig = {
     {
       name: "Pinball Machine", size: "lg", categories: ["Hardware"], icon: "/icons/pinball.svg", image: "/photos/pinball-flipper-wiring.webp",
       gallery: [
-        { src: "/photos/pinball-flipper.webp", alt: "Pinball flipper close-up" },
+        { src: "/photos/pinball-playfield.webp", alt: "Finished playfield with bumpers and flippers" },
         { src: "/photos/pinball-solenoids.webp", alt: "Flipper solenoids mounted under the playfield" },
         { src: "/photos/pinball-power-wiring.webp", alt: "Power supply and relay wiring" },
         { src: "/photos/pinball-launcher-1.webp", alt: "Ball launcher plunger" },
@@ -120,7 +120,6 @@ export const siteConfig = {
         { src: "/photos/pinball-launcher-3.webp", alt: "Laser-cut launcher assembly" },
         { src: "/photos/pinball-target-yellow.webp", alt: "Laser-engraved yellow target" },
         { src: "/photos/pinball-target-red.webp", alt: "Laser-engraved red target" },
-        { src: "/photos/pinball-playfield.webp", alt: "Finished playfield with bumpers and flippers" },
         { src: "/photos/pinball-cad.webp", alt: "CAD sketch of target and bumper parts" },
       ],
       tagline: "A working pinball machine, designed in AutoCAD and wired by hand",
